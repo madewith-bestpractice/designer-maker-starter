@@ -5,3 +5,15 @@ node_modules/
 .env
 .env.*
 .DS_Store
+.venv/
+__pycache__/
+# Store kit: your drafts, captures and outputs stay on your computer.
+release/
+captures/
+out/
+*.p8
+*.p12
+*.ipa
+*.aab
+*.xcarchive
+*service-account*.json

@@ -77,6 +77,7 @@ Authentication error 10000 in Actions almost always means a missing scope or a w
 - [ ] Apple: Paid Apps agreement, bank and tax info; Small Business Program enrolled
 - [ ] Google: closed test done if it's a new personal account
 - [ ] Tested on at least one real iPhone and one real Android phone
+- [ ] Listing text checked with `store/preflight.py`, screenshots with `store/screenshots/check_shots.py`
 - [ ] Break-even worked out in COSTS.md
 
 ## (f) Connections to Cloudflare and Stripe (optional)
@@ -98,6 +99,66 @@ Rules for using them:
 - **Use logs to explain, not to guess.** When something fails, read the Worker's logs first and explain the error in one sentence before changing anything.
 - **Never paste keys, tokens or customer data** from these servers into chat, files or commits.
 - If the designer declined a server, don't ask again unless they bring it up; use the manual steps in README.md instead.
+
+## (g) Shipping to the stores (`store/`)
+
+`store/` holds tools that read and write live App Store and Google Play listings for an app with real customers. Read `store/README.md` (the steps) and `store/LESSONS.md` (what bites) before running anything that writes. The README is the source of truth for commands.
+
+### Your role: check, preview, explain
+
+The designer writes and decides. You check, preview and explain.
+
+- **Don't write their listing, captions or visuals.** No descriptions, subtitles, keywords, What's New, captions, layouts, color choices, screenshot designs, images or preview edits unless they ask for help on a specific piece they're writing. Then help with that piece only, show every change as a before and after, and leave the decision to them.
+- **Never fill a gap with your own work.** If a caption, a spec value or a take is missing, say what's missing and ask. The tools stop for the same reason; don't work around them (no placeholder text, no "temporary" captions, no removing the `"_EXAMPLE"` line from an example file).
+- **Explain findings plainly.** For each `preflight.py`, `caption_frames.py --check` or `check_shots.py` problem, say in one sentence what the rule is and where in their file it is. Point at the problem; don't rewrite their text to fix it.
+- **Research is research.** Rank tools report what they see. Don't turn results into suggested names or keywords unless asked, and then say they're directional.
+- **Answers only they can give:** age rating, App Privacy and Data safety forms, export compliance, pricing, release timing. Explain the question and what the code does; they answer. Never pass `--no-nonexempt-encryption` without their answer.
+
+### Approval gates
+
+| Action | Needs |
+|---|---|
+| Reading a store (`asc_status.py`, `play_status.py`, `reviews.py`, any preview) | nothing; do it freely |
+| Any App Store write (`--send`) | their yes for that change, in this conversation, after they've seen the preview |
+| Changing an App Store name (`--allow-name`) | their yes to the exact name |
+| Any Play write (`--commit`) | their yes **and** a look at Play Console → Publishing overview and Submission activity just now (by them, or by you with their browser if they've set that up). If anything is In review, don't commit. |
+| Uploading a build, submitting for review, releasing | their yes for that version |
+| Deleting anything in a store | their yes naming the thing |
+
+A yes covers what was asked, not what's next to it. "Upload the screenshots" doesn't cover submitting the version.
+
+### Ground rules
+
+- **Read first, preview second, write third.** Run the tool without its write flag, show the output, wait for a yes, then run it for real.
+- **Read back after every write** (`asc_status.py`, `play_status.py`) and report what you verified, not what you expected.
+- **Look at every frame** of a screenshot set or preview (contact sheets, then full size) before showing it, and show it before uploading.
+- **Keys:** `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_PATH`, `PLAY_KEY` come from their environment. Never print, cat, copy or commit a key file, and never search files for one. If a key is missing, point them to "Keys" in `store/README.md`.
+- **Run Python with `python3 -I`.**
+- **Their drafts, captures and outputs** (`release/`, `captures/`, `out/`) are git-ignored. Keep them out of commits.
+- **Licenses:** only use fonts, music, photos and footage they made or have a license to use in store material. Ask when unsure.
+
+### Store facts to keep in mind
+
+The full list is `store/LESSONS.md`. The ones that cost the most:
+
+- A Play commit can cancel a submission that's in review, even with the tools' protective flag. Check Play Console first, every time.
+- App Store versions are locked while waiting for review or in review; only promotional text can change.
+- Keywords: 100 characters, commas without spaces, no word already in the name or subtitle.
+- No prices, "best", "#1", rankings or other companies' names in names, subtitles, keywords, titles or screenshot text.
+- Previews must be full-screen captures of the app.
+
+## Skills
+
+`.claude/skills/` holds short step-by-step guides for Claude Code. Each points back to `store/README.md` and the tools; none adds rules of its own. Agents without skills support should follow the same steps from `store/README.md` and this file.
+
+| Skill | Use it when |
+|---|---|
+| `first-release` | They want to ship to the App Store or Google Play for the first time. Walks the checklist one step at a time and stops where they must act. |
+| `store-preflight` | They ask you to check their listing, or before any store change. Runs `store/preflight.py` and explains each finding. |
+| `screenshots` | They want store screenshots. Captures real screens, applies their captions and spec, checks, shows contact sheets. |
+| `privacy-labels` | They're answering Apple's App Privacy or Google's Data safety questions. Explains each question against what the code does; they answer. |
+| `send-to-store` | They want to upload, submit or publish. Preview, show the diff, get a yes, send, read back. |
+| `secret-check` | Before a commit or push, or "is this safe to share?". Runs `./check-secrets.sh` and explains hits without printing values. |
 
 ## When something fails
 

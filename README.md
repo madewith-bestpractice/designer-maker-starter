@@ -30,8 +30,11 @@ Both paths end in the same place: a live website and a working API, on your own 
 | `worker/src/checkout.js` | Optional: take payments on the web with Stripe. Off until you turn it on. |
 | `setup.sh` | Creates the database, storage and website project for you. Asks first. |
 | `.github/workflows/deploy.yml` | Publishes automatically when you push to GitHub. |
+| `store/` | Optional: tools to check your store listing, screenshots and preview videos, preview every change, and send it to the App Store and Google Play only when you say yes. You write the words and choose the look. See [store/README.md](store/README.md). |
+| `check-secrets.sh` | Looks for keys and personal details before you commit or share. |
 | `COSTS.md` | Every price, plus a worksheet for when an app pays for itself. |
-| `AGENTS.md` | Instructions for an AI agent to walk you through setup. |
+| `AGENTS.md` | Instructions for an AI agent to walk you through setup and store work. |
+| `.claude/skills/` | Optional step-by-step guides an AI agent can follow for store work and secret checks. Listed in [AGENTS.md](AGENTS.md#skills). |
 | `.mcp.json` | Optional connections that let an AI agent read Cloudflare's docs and your logs, and set up Stripe in test mode. Ignored if you don't use an agent. |
 
 **What can't be automated:** signing up for accounts. Cloudflare, GitHub, Apple, Google and Stripe each need you to prove who you are, and the paid ones need a card. Those steps are yours. Everything after that can be scripted.
@@ -207,6 +210,8 @@ Store accounts, when you're ready to ship (not before):
 - **Google Play ($25 once):** https://play.google.com/console/signup → choose personal or organization → pay → verify your ID. New personal accounts must run a closed test with outside testers before going public; Play Console shows the current rules.
 
 Before you submit, you'll need: a live privacy page (`site/privacy.html`), a live support page (`site/support.html`), screenshots, and answers to the age rating questions. See the checklist in [AGENTS.md](AGENTS.md#store-readiness-checklist).
+
+When you're ready to ship, [store/README.md](store/README.md) walks through a release step by step: check your listing, preview each change, then send it. Read [store/LESSONS.md](store/LESSONS.md) first; it lists what tends to go wrong.
 
 ---
 
