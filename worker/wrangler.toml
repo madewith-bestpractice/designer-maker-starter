@@ -1,0 +1,21 @@
+# Settings for your Worker (the small server for your app).
+# setup.sh fills in the names and the database_id for you.
+# The database_id is not a secret. It is safe to commit.
+
+name = "my-app-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Which website may call this API from a browser. "*" means any.
+# Change to your site's address once it is live, e.g. "https://my-app.pages.dev".
+ALLOWED_ORIGIN = "*"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "my-app-db"
+database_id = "REPLACE_WITH_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "my-app-files"

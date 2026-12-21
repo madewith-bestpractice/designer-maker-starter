@@ -1,0 +1,30 @@
+/* Neutral starting styles. Make them yours. */
+:root {
+  --text: #1a1a1a;
+  --muted: #555;
+  --bg: #fdfdfc;
+  --line: #ddd;
+  --accent: #0b5fff;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --text: #eee; --muted: #aaa; --bg: #141414; --line: #333; --accent: #7aa7ff; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; }
+header, main, footer { max-width: 40rem; margin: 0 auto; padding: 1.5rem; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+header a.name { font-weight: 700; text-decoration: none; color: inherit; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 1rem 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+footer { color: var(--muted); border-top: 1px solid var(--line); font-size: .9rem; }
+.muted { color: var(--muted); }
