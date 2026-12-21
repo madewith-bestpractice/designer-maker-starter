@@ -83,11 +83,20 @@ Each is a preview until you add `--send`. If the build's export compliance quest
 
 ### upload_ios.sh
 
-Uploads a built `.ipa` (or Mac `.pkg`) with Apple's `altool`. There's no preview: it always uploads. An upload alone changes nothing customers see.
+Uploads a built `.ipa` (or Mac `.pkg`) with Apple's `altool`. A preview unless you add `--send`. An upload alone changes nothing customers see.
 
 ```
 flutter build ipa --release --export-options-plist=store/api/export_ios.plist
-store/api/upload_ios.sh build/ios/ipa/YourApp.ipa
+store/api/upload_ios.sh build/ios/ipa/YourApp.ipa              # preview: what it would send
+store/api/upload_ios.sh build/ios/ipa/YourApp.ipa --validate   # Apple checks it; no upload
+store/api/upload_ios.sh build/ios/ipa/YourApp.ipa --send       # upload
+```
+
+Add `macos` before the flag for a Mac `.pkg`. Example preview:
+
+```
+build/ios/ipa/YourApp.ipa: com.example.app 1.2.0 (7)
+dry run: nothing uploaded (add --validate to have Apple check it, --send to upload)
 ```
 
 **First:** open [`export_ios.plist`](export_ios.plist) and replace `YOUR_TEAM_ID` with your Team ID (developer.apple.com → Account → Membership details).
@@ -172,6 +181,20 @@ python3 -I store/api/play_release.py com.example.app app-release.aab release/not
 ```
 
 The preview uploads into a throwaway edit, which checks the version code and signing. `--fraction 0.2` rolls out to 20%. The release is named like `12 (1.2.0)` from the bundle. Shape: [`../examples/notes.example.json`](../examples/notes.example.json).
+
+### play_ship.py
+
+A bundle plus its release notes, listing text, icon, feature graphic and screenshots, all in one edit. Use it whenever a release changes more than the bundle: one edit goes to review as one change, so it can't cancel its own review the way separate commits can.
+
+```
+python3 -I store/api/play_ship.py com.example.app app-release.aab release/notes.json \
+  --listing release/listing.json \
+  --image featureGraphic=out/feature.png \
+  --shots phoneScreenshots:en-US=out/play-phone/en                     # preview
+# … same line plus --commit --nothing-in-review
+```
+
+`--image type[:language]=file` replaces an icon or feature graphic (every language, or only `--lang` ones). `--shots type:language=folder` replaces one screenshot set in name order. `--add-languages` creates new listing languages in the same edit. The preview uploads everything into a throwaway edit and discards it; after a commit it reads everything back.
 
 ---
 

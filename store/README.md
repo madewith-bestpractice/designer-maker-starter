@@ -179,7 +179,7 @@ Run step 1 again. Check the store shows what you sent.
 ```
 python3 -I store/api/ios_release.py APP_ID 1.2.0 create            # preview; add --send to create it
 python3 -I store/api/asc_text.py APP_ID 1.2.0 release/text.json    # your What's New; --send
-store/api/upload_ios.sh build/ios/ipa/YourApp.ipa                  # always uploads (see note)
+store/api/upload_ios.sh build/ios/ipa/YourApp.ipa                  # preview; --validate, then --send to upload
 python3 -I store/api/ios_release.py APP_ID 1.2.0 wait --build 7 --send
 python3 -I store/api/ios_release.py APP_ID 1.2.0 check
 python3 -I store/api/ios_release.py APP_ID 1.2.0 submit            # preview; add --send to submit
@@ -196,6 +196,14 @@ python3 -I store/api/play_release.py com.example.app build/app/outputs/bundle/re
 ```
 
 The preview uploads the bundle into a throwaway edit, which checks the version code and signing, then discards it.
+
+**Changing the listing or screenshots in the same release?** Use `play_ship.py` instead, so the bundle, text and images go to review as one change. Separate commits can cancel each other's review.
+
+```
+python3 -I store/api/play_ship.py com.example.app app-release.aab release/notes.json \
+  --listing release/listing.json --shots phoneScreenshots:en-US=out/play-phone/en
+# check Play Console (step 4), then the same line with --commit --nothing-in-review
+```
 
 ---
 
@@ -241,7 +249,7 @@ The preview uploads the bundle into a throwaway edit, which checks the version c
 | [`api/asc_shots.py`](api/README.md#asc_shotspy) | Replaces screenshot sets in your order | your PNG folders | `--send` |
 | [`api/asc_previews.py`](api/README.md#asc_previewspy) | Uploads App Previews (videos) | your MP4s | `--send` |
 | [`api/ios_release.py`](api/README.md#ios_releasepy) | A release one step at a time: create, attach build, check, submit | App Store Connect | `--send` |
-| [`api/upload_ios.sh`](api/README.md#upload_iossh) | Uploads an `.ipa` build | your build | always uploads; nothing goes live until you submit |
+| [`api/upload_ios.sh`](api/README.md#upload_iossh) | Uploads an `.ipa` build (`--validate` has Apple check it without uploading) | your build | `--send`; nothing goes live until you submit |
 | [`api/testflight.py`](api/README.md#testflightpy) | External TestFlight: status, test info, groups, add a build | your `info.json` | `--send` |
 | [`api/iap.py`](api/README.md#iappy) | In-app purchases on both stores: list, rename, reprice | your spec JSON | `--send`, `--commit --nothing-in-review` |
 | [`api/reviews.py`](api/README.md#reviewspy) | Recent ratings and reviews on both stores | both stores | never |
@@ -249,6 +257,7 @@ The preview uploads the bundle into a throwaway edit, which checks the version c
 | [`api/play_listing.py`](api/README.md#play_listingpy) | Sets your Play listing text, with a diff | your `listing.json` | `--commit --nothing-in-review` |
 | [`api/play_shots.py`](api/README.md#play_shotspy) | Replaces Play listing images in your order | your PNG folders | `--commit --nothing-in-review` |
 | [`api/play_release.py`](api/README.md#play_releasepy) | Sends a bundle to a track with your release notes | your `.aab`, `notes.json` | `--commit --nothing-in-review` |
+| [`api/play_ship.py`](api/README.md#play_shippy) | Bundle, notes, listing text and images in one edit, so one release can't cancel its own review | your `.aab`, JSON, images | `--commit --nothing-in-review` |
 | [`screenshots/caption_frames.py`](screenshots/README.md#caption_framespy) | Puts your captions on your captures, laid out by your spec; checks contrast and clipping | your spec, captures, font | never |
 | [`screenshots/check_shots.py`](screenshots/README.md#check_shotspy) | Checks sizes and format against store rules | image files | never |
 | [`screenshots/contact_sheet.py`](screenshots/README.md#contact_sheetpy) | One image of many, for review | image files | never |
