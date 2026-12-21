@@ -28,7 +28,7 @@ python3 -I store/video/compose.py --verify out/preview.mp4 --target app-preview-
 
 The edit list names each take with an in and out time, plus optional overlays (full-frame PNGs you made, shown between two times) and an optional soundtrack. Start from [`examples/edit.example.json`](examples/edit.example.json): it's an example to replace, so delete its `"_EXAMPLE"` line once it's yours. `--sheet` needs Pillow.
 
-It refuses before writing anything if a take is missing, a time falls outside its take, the cut isn't 15 to 30 seconds, or filling the frame would crop more than 2% of a take (re-record at the right shape instead). With no soundtrack it adds a silent stereo track. Example output:
+It refuses before writing anything if a take is missing, a time falls outside its take, the cut isn't 15 to 30 seconds, or filling the frame would crop more than 2% of a take (re-record at the right shape instead). With no soundtrack it adds a silent stereo track. That's a precaution, not a confirmed Apple rule: Apple's spec lists a stereo AAC track, and a silent one keeps the file inside it. Example output:
 
 ```
 edit list OK: 3 clips, 19.20 s, iPhone 6.9", 6.7" and 6.5" previews

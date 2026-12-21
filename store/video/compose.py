@@ -24,7 +24,8 @@ Previews must be full-screen captures of the app: each clip is scaled to fill
 the frame and center-cropped. If filling would crop more than max_crop (2%) of
 either side, it stops: re-record at the right shape instead of cutting off UI.
 Paths are relative to edit.json. Times are seconds. With no audio, a silent
-stereo track is added so the file matches Apple's listed audio format.
+stereo track is added. That's a precaution, not a confirmed Apple rule: it keeps
+the file in the audio format Apple lists for previews.
 
 Checks after encoding (exit 1 on any failure): size for the target, 15-30 s,
 30 fps or less, H.264, yuv420p, under 500 MB, AAC stereo audio.
@@ -126,6 +127,8 @@ def compose(edit, base, out):
     if edit.get("audio"):
         args += ["-i", str(base / edit["audio"])]
     else:
+        # Precaution, not a confirmed Apple rule: Apple's preview spec lists a stereo AAC
+        # track, so a silent one keeps a music-free preview inside that format.
         args += ["-f", "lavfi", "-t", f"{total:.3f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
     g = ""
     for i, c in enumerate(clips):
