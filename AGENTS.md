@@ -79,6 +79,26 @@ Authentication error 10000 in Actions almost always means a missing scope or a w
 - [ ] Tested on at least one real iPhone and one real Android phone
 - [ ] Break-even worked out in COSTS.md
 
+## (f) Connections to Cloudflare and Stripe (optional)
+
+`.mcp.json` lists four official MCP servers. Clients such as Claude Code ask the designer to approve each one the first time; they can say no to any or all, and the kit works the same without them. Each signs in with the designer's own account (OAuth) in their browser. No keys go in the file.
+
+| Server | Lets you | Sign-in |
+|---|---|---|
+| `cloudflare-docs` | Look up current Cloudflare documentation | None |
+| `cloudflare-bindings` | List and create D1 databases, R2 buckets, KV and Workers | Cloudflare |
+| `cloudflare-observability` | Read Worker logs and analytics | Cloudflare |
+| `stripe` | Create products and payment links, look up test payments | Stripe |
+
+Rules for using them:
+
+- **Check the docs server before answering a Cloudflare question from memory.** Wrangler commands, limits and prices change.
+- **Read before you write.** Listing, searching and reading logs need no permission. Creating anything (a database, bucket, product, price or payment link) needs a yes first, with one sentence on what it is and whether it costs anything. Never delete or overwrite anything with these servers; if something should go, tell the designer how to remove it in the dashboard.
+- **Stripe stays in test mode or a sandbox** until the designer has tested checkout on a real phone and says to go live. Never connect with, ask for or handle a live secret key. If a connection would act on live data, stop and say so.
+- **Use logs to explain, not to guess.** When something fails, read the Worker's logs first and explain the error in one sentence before changing anything.
+- **Never paste keys, tokens or customer data** from these servers into chat, files or commits.
+- If the designer declined a server, don't ask again unless they bring it up; use the manual steps in README.md instead.
+
 ## When something fails
 
 See "If something goes wrong" in README.md. Explain the error in one sentence before fixing it.

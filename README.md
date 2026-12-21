@@ -15,7 +15,7 @@ Designers who can open a terminal but don't write code every day. If you can fol
 Both paths end in the same place: a live website and a working API, on your own accounts.
 
 - **On your own:** follow the steps below. Every command can be copied and pasted.
-- **With an AI coding agent** (Claude Code or similar): open this folder in the agent and say "Set me up." It follows [AGENTS.md](AGENTS.md) and stops when it needs you.
+- **With an AI coding agent** (Claude Code or similar): open this folder in the agent and say "Set me up." It follows [AGENTS.md](AGENTS.md) and stops when it needs you. If you like, it can also connect to Cloudflare and Stripe to check its own work; see [Letting an AI assistant check your work](#letting-an-ai-assistant-check-your-work-optional).
 
 ## The 15-minute overview
 
@@ -32,6 +32,7 @@ Both paths end in the same place: a live website and a working API, on your own 
 | `.github/workflows/deploy.yml` | Publishes automatically when you push to GitHub. |
 | `COSTS.md` | Every price, plus a worksheet for when an app pays for itself. |
 | `AGENTS.md` | Instructions for an AI agent to walk you through setup. |
+| `.mcp.json` | Optional connections that let an AI agent read Cloudflare's docs and your logs, and set up Stripe in test mode. Ignored if you don't use an agent. |
 
 **What can't be automated:** signing up for accounts. Cloudflare, GitHub, Apple, Google and Stripe each need you to prove who you are, and the paid ones need a card. Those steps are yours. Everything after that can be scripted.
 
@@ -206,6 +207,29 @@ Store accounts, when you're ready to ship (not before):
 - **Google Play ($25 once):** https://play.google.com/console/signup → choose personal or organization → pay → verify your ID. New personal accounts must run a closed test with outside testers before going public; Play Console shows the current rules.
 
 Before you submit, you'll need: a live privacy page (`site/privacy.html`), a live support page (`site/support.html`), screenshots, and answers to the age rating questions. See the checklist in [AGENTS.md](AGENTS.md#store-readiness-checklist).
+
+---
+
+## Letting an AI assistant check your work (optional)
+
+Skip this if you're setting up on your own.
+
+AI assistants are most useful when they can check things instead of guessing. This kit includes connections (in `.mcp.json`) to four official services. Claude Code, and other tools that read the same file, asks you before using each one the first time. Say no to any you don't want; everything else still works.
+
+| Connection | What your assistant can do with it | You sign in with |
+|---|---|---|
+| Cloudflare docs | Look up Cloudflare's current instructions instead of relying on memory | Nothing |
+| Cloudflare resources | See your database, file storage and Workers, and create new ones when you say yes | Your Cloudflare account |
+| Cloudflare logs | Read your Worker's error logs, so it can explain why something failed | Your Cloudflare account |
+| Stripe | Make products and payment links and look up test payments | Your Stripe account |
+
+What it won't do: the instructions in [AGENTS.md](AGENTS.md#f-connections-to-cloudflare-and-stripe-optional) tell it to ask before creating anything, never to delete anything, to keep Stripe in test mode until you say otherwise, and never to handle live payment keys. Signing in happens in your browser; no passwords or keys go into the file.
+
+**Stripe:** when you sign in, pick a test sandbox, not your live account, until you've tried checkout on your own phone. Stripe's sign-in lasts 14 days, then asks you to sign in again.
+
+**Other tools:** the Claude app can add the same addresses as custom connectors (Settings → Connectors). Cursor reads `~/.cursor/mcp.json` and VS Code reads `.vscode/mcp.json`; copy the entries from `.mcp.json` into those. Each service's own guide: [Cloudflare](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/), [Stripe](https://docs.stripe.com/mcp).
+
+**To turn them off:** delete `.mcp.json`, or remove a single entry from it.
 
 ---
 
