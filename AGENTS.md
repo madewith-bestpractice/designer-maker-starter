@@ -50,6 +50,8 @@ R2 needs a card on file in the Cloudflare dashboard before the first bucket, eve
 
 Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. Repo variable: `PAGES_PROJECT`.
 
+The deploy job only runs when `PAGES_PROJECT` is set, so an unconnected copy of the kit doesn't fail on every push. Add the secrets first, then the variable.
+
 API token scopes (start from the **Edit Cloudflare Workers** template, then add):
 
 - Account → Workers Scripts → Edit (in template)

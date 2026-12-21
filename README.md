@@ -177,6 +177,8 @@ After this, every change you push goes live on its own.
    - **Secrets** tab → **New repository secret**: name `CLOUDFLARE_API_TOKEN`, paste the token.
    - **New repository secret**: name `CLOUDFLARE_ACCOUNT_ID`, paste the Account ID.
    - **Variables** tab → **New repository variable**: name `PAGES_PROJECT`, value is your website name (like `my-app`).
+
+   Adding `PAGES_PROJECT` is what turns publishing on. Until then, pushes show a "Not set up yet" note in the **Actions** tab and nothing is published.
 6. **Push a change.** Edit any line in `site/index.html`, then in GitHub Desktop: write a summary → **Commit to main** → **Push origin**.
 
 **You should see** a green check in the **Actions** tab of your repo after a minute or two.
@@ -249,6 +251,9 @@ Cloudflare needs a card on file before the first bucket, even for free use. Dash
 
 **GitHub Actions fails with "Authentication error" or code 10000**
 The API token is missing a permission, or the secret name has a typo. Redo step 10.3 with Workers, Pages and D1 permissions, and check the secret names exactly match `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+**Actions is green but nothing was published**
+Open the run. If it says "Not set up yet", the `PAGES_PROJECT` variable is missing. Redo step 10.5: it goes under the **Variables** tab, not **Secrets**.
 
 **Actions fails with "Project not found"**
 The website project doesn't exist yet, or `PAGES_PROJECT` doesn't match it. Run `npx wrangler pages project create my-app --production-branch=main` (use your name), and check the variable in GitHub matches.
