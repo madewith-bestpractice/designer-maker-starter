@@ -1,4 +1,6 @@
-# Publishes your Worker and website every time you push to main.
+# Publishes your Worker and website every time you push to main,
+# once you've connected it to Cloudflare (README step 10). Until the
+# PAGES_PROJECT variable exists, it skips publishing instead of failing.
 # Needs, in GitHub → your repo → Settings → Secrets and variables → Actions:
 #   Secrets:   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
 #   Variables: PAGES_PROJECT  (the website name setup.sh printed)
@@ -16,7 +18,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  not-set-up:
+    name: Not set up yet
+    if: vars.PAGES_PROJECT == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Explain why nothing was published
+        run: echo "::notice title=Publishing is off::Nothing was published. To turn on publishing, follow README step 10 and add the PAGES_PROJECT variable and the two Cloudflare secrets."
+
   deploy:
+    # On as soon as PAGES_PROJECT is set. If a secret is then missing or
+    # wrong, this fails, so a broken setup never looks like a working one.
+    if: vars.PAGES_PROJECT != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
