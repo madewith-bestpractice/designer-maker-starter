@@ -15,7 +15,9 @@ Output:   <out>/<set>/<lang>/01.png ... (RGB, exact store size), and
 Before drawing anything it checks, and refuses on any failure:
   - every capture has a caption you wrote (and every caption has a capture)
   - captions avoid words stores reject in screenshot text (free, best, #1, prices,
-    URLs, other platforms' names) plus your own "banned" list
+    URLs) plus your own "banned" list, and each set's captions avoid the other
+    platform's names (Android or Google Play on Apple sets; iPhone, iPad, iOS,
+    Apple or App Store on Play sets)
   - caption text vs. its background meets WCAG contrast: 4.5:1 by default; you may
     set "min_contrast" down to 3 (WCAG's large-text floor) but not lower
   - each caption fits its box at or above "min_font_size" (no clipped text)
@@ -33,7 +35,9 @@ Spec keys (all required unless marked optional):
   min_contrast    optional: 3 to 21, default 4.5
   colors          {"background": "#RRGGBB", "caption": "#RRGGBB",
                    "caption_background": "#RRGGBB" (optional; default: background)}
-  sets            {name: {"src": capture folder, "size": [w, h],
+  sets            {name: {"store": "apple" | "play" (optional when the name starts
+                                    with ios, mac, asc or play),
+                          "src": capture folder, "size": [w, h],
                           "caption_box": [x, y, w, h],
                           "font_size": start size in px, "min_font_size": px,
                           "line_height": optional, default 1.15,
@@ -58,9 +62,15 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from contact_sheet import strip  # noqa: E402
 
-# Words and patterns App Review and Play policy reject in screenshot text.
-BANNED = re.compile(r"\b(free|gratis|best|number one|top[- ]rated|android)\b"
+# Words and patterns both stores reject in screenshot text.
+BANNED = re.compile(r"\b(free|gratis|best|number one|top[- ]rated)\b"
                     r"|#1\b|[$€£¥]|https?:|www\.|\d+[.,]\d\d", re.I)
+# Other platforms' names, refused per store: App Review rejects Android and Google Play
+# mentions; Play rejects Apple's platforms and store.
+OTHER_PLATFORMS = {
+    "apple": re.compile(r"\b(android|google play|play store)\b", re.I),
+    "play": re.compile(r"\b(iphone|ipad|ios|ipados|macos|apple|app store)\b", re.I),
+}
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 
@@ -160,18 +170,41 @@ def check_spec(spec, spec_dir):
     return probs
 
 
+def store_of(name, cfg):
+    """'apple' or 'play' for a set: its "store" key, or its name (ios-*, mac*, asc-* or play-*)."""
+    if cfg.get("store") in OTHER_PLATFORMS:
+        return cfg["store"]
+    if name.startswith(("ios", "mac", "asc")):
+        return "apple"
+    if name.startswith("play"):
+        return "play"
+    return None
+
+
 def check_captions(spec):
-    """Captions that use words stores reject, or words on the spec's banned list."""
+    """Captions that use words stores reject (shared, and per store for each set's target),
+    or words on the spec's banned list."""
     extra = [re.compile(x, re.I) for x in spec.get("banned", [])]
     probs = []
-    for lang in spec["languages"]:
-        for n, c in enumerate(spec["captions"].get(lang, []), 1):
-            if not isinstance(c, str):
-                continue
-            hit = BANNED.search(c) or next((m for m in (x.search(c) for x in extra) if m), None)
-            if hit:
-                probs.append(f"{lang} {n:02d}: {hit.group(0)!r} in {c!r} is a word stores reject "
-                             "in screenshot text (or one on your banned list)")
+    for name, cfg in spec.get("sets", {}).items():
+        store = store_of(name, cfg)
+        if store is None:
+            probs.append(f'set {name}: add "store": "apple" or "play" so its captions are checked '
+                         "against that store's rules")
+            continue
+        for lang in spec["languages"]:
+            for n, c in enumerate(spec["captions"].get(lang, []), 1):
+                if not isinstance(c, str):
+                    continue
+                hit = OTHER_PLATFORMS[store].search(c)
+                if hit:
+                    probs.append(f"{name} {lang} {n:02d}: {hit.group(0)!r} names another platform; "
+                                 f"{'App Review' if store == 'apple' else 'Play'} rejects that in screenshots")
+                    continue
+                hit = BANNED.search(c) or next((m for m in (x.search(c) for x in extra) if m), None)
+                if hit:
+                    probs.append(f"{name} {lang} {n:02d}: {hit.group(0)!r} in {c!r} is a word stores "
+                                 "reject in screenshot text (or one on your banned list)")
     return probs
 
 

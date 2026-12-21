@@ -27,7 +27,7 @@ def spec(**over):
     s = {"font": str(FONT or "missing.ttf"), "languages": ["en"],
          "captions": {"en": ["Plan the week", "Notes that stay put"]},
          "colors": {"background": "#FFFFFF", "caption": "#111111"},
-         "sets": {"phone": {"src": "p", "size": [1080, 1920], "caption_box": [60, 60, 960, 300],
+         "sets": {"phone": {"store": "play", "src": "p", "size": [1080, 1920], "caption_box": [60, 60, 960, 300],
                             "font_size": 90, "min_font_size": 50, "screen": [190, 420, 700]}}}
     s.update(over)
     return s
@@ -65,6 +65,20 @@ class Captions(unittest.TestCase):
         self.assertEqual(len(cf.check_captions(s)), 2)
         s = spec(captions={"en": ["Planner Pro for you"]}, banned=["planner pro"])
         self.assertEqual(len(cf.check_captions(s)), 1)
+
+    def test_other_platforms_per_store(self):
+        sets = {"ios-iphone-69": {}, "play-phone": {}}
+        s = spec(captions={"en": ["Made for iPhone", "Works on Android", "Fine words"]}, sets=sets)
+        probs = cf.check_captions(s)
+        self.assertEqual(len(probs), 2)
+        self.assertTrue(any(p.startswith("ios-iphone-69 en 02") and "Android" in p for p in probs))
+        self.assertTrue(any(p.startswith("play-phone en 01") and "iPhone" in p for p in probs))
+
+    def test_set_needs_a_store(self):
+        s = spec(sets={"phone": {}}, captions={"en": ["Fine words"]})
+        self.assertTrue(any('"store"' in p for p in cf.check_captions(s)))
+        s = spec(sets={"phone": {"store": "play"}}, captions={"en": ["Fine words"]})
+        self.assertEqual(cf.check_captions(s), [])
 
     def test_missing_keys(self):
         probs = cf.check_spec({"font": "x"}, Path("."))

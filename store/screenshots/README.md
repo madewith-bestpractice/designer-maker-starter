@@ -7,7 +7,7 @@ Back to the [store kit guide](../README.md#screenshots-step-by-step). Needs Pill
 ## Rules worth knowing
 
 - **Real app screens only.** Seeded demo data is fine. No mock-ups and nothing the app can't do.
-- **Stores reject** "free", "best", "#1", rankings, prices, URLs and other platforms' names in screenshot text. Never use another company's name.
+- **Stores reject** "free", "best", "#1", rankings, prices and URLs in screenshot text. Each also rejects the other platform: no Android or Google Play on App Store screenshots, no iPhone, iPad, iOS, Apple or App Store on Play screenshots. Never use another company's name.
 - **Every frame in a set is in that set's language,** including dates, units and buttons.
 - **Text people can read.** Keep captions short and high-contrast. They're shown small on a phone.
 - **Fonts and photos need a license** that covers use in store images. Your own work, or an open license such as the SIL Open Font License, is safest.
@@ -31,6 +31,7 @@ Before drawing anything, it refuses:
 - a capture with no caption, or a caption with no capture
 - an empty caption, or one still reading `REPLACE`
 - words stores reject, and any on your `banned` list
+- the other platform's names, per set: Android or Google Play on Apple sets; iPhone, iPad, iOS, Apple or App Store on Play sets. A set named `ios-…`, `mac…`, `asc-…` or `play-…` is matched by its name; otherwise give it `"store": "apple"` or `"play"`.
 - caption contrast under WCAG 4.5:1 (you may set `min_contrast` as low as 3, WCAG's large-text floor)
 - text that won't fit its box at `min_font_size`
 - a capture that runs past the frame, unless you set `"allow_bleed": true`
