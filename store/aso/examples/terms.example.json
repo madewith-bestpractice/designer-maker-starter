@@ -1,0 +1,9 @@
+{
+  "_EXAMPLE": "An example to replace with terms you think people would really type to find your app.",
+  "app_store": {
+    "us": ["sketch journal", "drawing prompts", "daily sketch"]
+  },
+  "play": {
+    "en_US:US": ["sketch journal", "drawing prompts", "daily sketch"]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "_EXAMPLE": "This is an example to replace, not a template to keep. Every caption, color, size and position below is a placeholder. Write your own captions, pick your own font and colors, and place things where your design puts them. The tool has no look of its own.",
+  "font": "fonts/YOUR-FONT.ttf",
+  "languages": ["en"],
+  "captions": {
+    "en": [
+      "REPLACE: your caption for screen 01",
+      "REPLACE: your caption for screen 02"
+    ]
+  },
+  "banned": ["a competitor's name", "another word you never want in a caption"],
+  "min_contrast": 4.5,
+  "colors": {
+    "background": "#FFFFFF",
+    "caption": "#111111"
+  },
+  "sets": {
+    "ios-iphone-69": {
+      "src": "iphone",
+      "size": [1320, 2868],
+      "caption_box": [90, 120, 1140, 420],
+      "font_size": 110,
+      "min_font_size": 64,
+      "screen": [160, 620, 1000],
+      "screen_radius": 60
+    },
+    "play-phone": {
+      "src": "android",
+      "size": [1080, 1920],
+      "caption_box": [70, 70, 940, 300],
+      "font_size": 84,
+      "min_font_size": 48,
+      "screen": [190, 420, 700],
+      "screen_radius": 40,
+      "allow_bleed": true
+    }
+  }
+}

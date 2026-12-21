@@ -1,0 +1,12 @@
+{
+  "_EXAMPLE": "An example to replace. List your own takes, in your order, with your own in and out points. Delete this line when it's yours.",
+  "target": "app-preview-iphone",
+  "portrait": true,
+  "clips": [
+    {"take": "takes/01.mov", "in": 0.8, "out": 7.0},
+    {"take": "takes/02.mov", "in": 2.0, "out": 10.5},
+    {"take": "takes/03.mov", "in": 0.0, "out": 6.5}
+  ],
+  "overlays": [],
+  "audio": "music/your-licensed-track.wav"
+}
