@@ -1,0 +1,11 @@
+{
+  "_EXAMPLE": "Shape only. Every value is a placeholder for text you write. Delete this line and fill in your own.",
+  "en-US": {
+    "subtitle": "Your subtitle, 30 characters",
+    "keywords": "your,own,words,comma,separated",
+    "promotionalText": "Your promotional text (170 characters, can change any time).",
+    "whatsNew": "What changed in this version, in your words.",
+    "supportUrl": "https://example.com/support",
+    "privacyPolicyUrl": "https://example.com/privacy"
+  }
+}

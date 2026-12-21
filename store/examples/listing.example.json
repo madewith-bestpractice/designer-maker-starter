@@ -1,0 +1,8 @@
+{
+  "_EXAMPLE": "Shape only. Every value is a placeholder for text you write. Delete this line and fill in your own.",
+  "en-US": {
+    "title": "Your app's name",
+    "shortDescription": "One line, 80 characters, in your words.",
+    "fullDescription": "Your full description, up to 4000 characters."
+  }
+}
