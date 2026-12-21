@@ -258,4 +258,4 @@ Run `bash setup.sh` instead.
 
 ---
 
-License: TBD
+License: MIT. Copy it, change it, ship with it. See [LICENSE](LICENSE).
