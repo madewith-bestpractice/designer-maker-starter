@@ -169,7 +169,7 @@ python3 -I store/api/play_shots.py com.example.app --lang en-US=out/play-phone/e
 # … same line plus --commit --nothing-in-review
 ```
 
-`--type` picks `phoneScreenshots` (default), `sevenInchScreenshots`, `tenInchScreenshots`, `featureGraphic` or `icon`.
+It skips contact sheets and refuses a screenshot folder that doesn't hold 2 to 8 PNGs. `--type` picks `phoneScreenshots` (default), `sevenInchScreenshots`, `tenInchScreenshots`, `featureGraphic` or `icon` (one PNG each).
 
 ### play_release.py
 

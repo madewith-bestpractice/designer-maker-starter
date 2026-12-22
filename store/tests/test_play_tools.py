@@ -54,5 +54,30 @@ class WriteFlags(unittest.TestCase):
         self.assertTrue(p.parse_args(["--commit", "--not-sent-for-review"]).not_sent_for_review)
 
 
+class ShotCount(unittest.TestCase):
+    def shots(self, count, *args):
+        with tempfile.TemporaryDirectory() as d:
+            for i in range(count):
+                (Path(d) / f"{i:02}.png").write_bytes(b"png")
+            (Path(d) / "contact-sheet.png").write_bytes(b"png")
+            code, _, calls = run("play_shots.py", "com.example.app", "--lang", f"en-US={d}", *args)
+        return code, calls
+
+    def test_screenshots_need_two_to_eight(self):
+        for count in (0, 1, 9):
+            code, calls = self.shots(count)
+            self.assertIn(f"found {count}", code)
+            self.assertEqual(calls, [])  # refused before anything opens an edit
+        for count in (2, 8):
+            code, calls = self.shots(count)
+            self.assertEqual(code, 0)
+            self.assertEqual(sum("uploadType=media" in u for _, u in calls), count)  # not the contact sheet
+            self.assertFalse(any(":commit" in u for _, u in calls))
+
+    def test_single_images_need_exactly_one(self):
+        self.assertEqual(self.shots(1, "--type", "icon")[0], 0)
+        self.assertIn("found 2", self.shots(2, "--type", "featureGraphic")[0])
+
+
 if __name__ == "__main__":
     unittest.main()

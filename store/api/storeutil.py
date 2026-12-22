@@ -90,6 +90,9 @@ def upload_asset(create_type, parent_rel, parent_type, parent_id, path, file_nam
 
 # ---------------------------------------------------------------- Google Play
 
+# Screenshot sets hold 2-8 images; the other listing images are one file of a fixed size.
+PLAY_SHOT_TYPES = {"phoneScreenshots", "sevenInchScreenshots", "tenInchScreenshots"}
+PLAY_SINGLE = {"icon": (512, 512), "featureGraphic": (1024, 500)}
 ANDROID_NS = "http://schemas.android.com/apk/res/android"
 
 

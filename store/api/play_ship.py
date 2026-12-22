@@ -37,8 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import storeutil as su  # noqa: E402
 
 LIMITS = {"title": 30, "shortDescription": 80, "fullDescription": 4000, "video": 500}
-SINGLE = {"icon": (512, 512), "featureGraphic": (1024, 500)}
-SHOT_TYPES = {"phoneScreenshots", "sevenInchScreenshots", "tenInchScreenshots"}
+SINGLE, SHOT_TYPES = su.PLAY_SINGLE, su.PLAY_SHOT_TYPES
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("package"); p.add_argument("aab", type=Path); p.add_argument("notes_json")
