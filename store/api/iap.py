@@ -12,8 +12,8 @@ Dry run by default. App Store writes need --send; Play writes need --commit --no
 
 set-names spec (every key optional; only fields given are changed):
   {"apple": {"<app id>": {"<productId>": {
-       "referenceName": "Tip Small $1.99",
-       "locs": {"en-US": {"name": "Comrade!", "description": "..."}, "es-MX": {...}},
+       "referenceName": "Small tip",
+       "locs": {"en-US": {"name": "Your product name", "description": "..."}, "es-MX": {...}},
        "submit": true}}},                      # submit the IAP for review on its own afterwards
    "play":  {"<package>": {"<productId>": {
        "listings": {"en-US": {"title": "...", "description": "..."}}}}}}
