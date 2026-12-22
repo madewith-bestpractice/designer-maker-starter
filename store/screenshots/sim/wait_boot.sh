@@ -3,8 +3,7 @@
 # returns before SpringBoard is drawable).   wait_boot.sh <udid> [max checks, default 200]
 # Under heavy machine load a first boot has taken 20-50 minutes; this checks every 15 s.
 D=${1:?udid}; N=${2:-200}; P=$(mktemp -t boot_probe).png
-# The probe needs Pillow, which not every python3 on PATH has (here the first one
-# doesn't). Without it every check read 0 and the wait always ran out.
+# The probe needs Pillow, which not every python3 has, so use the first one that does.
 # Set PY to choose one.
 if [[ -z ${PY:-} ]]; then
   for c in python3 /usr/local/bin/python3 /opt/homebrew/bin/python3 /usr/bin/python3; do
