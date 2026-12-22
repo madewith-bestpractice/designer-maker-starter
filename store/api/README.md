@@ -75,7 +75,7 @@ A release, one step at a time. Never cancels or withdraws anything.
 ```
 python3 -I store/api/ios_release.py APP_ID 1.2.0 create            # new version; copies release type and promo text
 python3 -I store/api/ios_release.py APP_ID 1.2.0 wait --build 7    # wait for the build, then attach it
-python3 -I store/api/ios_release.py APP_ID 1.2.0 check             # build attached, screenshots done, What's New set, nothing open
+python3 -I store/api/ios_release.py APP_ID 1.2.0 check             # build attached, screenshots done, What's New set (updates only), nothing open
 python3 -I store/api/ios_release.py APP_ID 1.2.0 submit            # check, then submit for review
 ```
 

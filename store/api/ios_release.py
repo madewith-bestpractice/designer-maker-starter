@@ -12,8 +12,8 @@ Steps, in order:
   build    attach build N once it's VALID. If export compliance is unanswered, it stops
            unless you pass --no-nonexempt-encryption (your answer, not a default).
   wait     poll until build N is VALID, then attach it (up to 40 min).
-  check    pre-flight: build attached, every screenshot COMPLETE, What's New set,
-           no open review submission on any platform.
+  check    pre-flight: build attached, every screenshot COMPLETE, What's New set
+           (not needed for an app's first version on a platform), no open review submission on any platform.
   submit   check, then create a review submission, add the version, submit it.
 
 Never cancels or withdraws anything: if a submission is open, it stops.
@@ -104,7 +104,12 @@ def wait():
 
 
 def check():
-    v = su.find_version(APP, V, PL)
+    vs = su.versions(APP, PL)
+    v = next((x for x in vs if x["attributes"]["versionString"] == V), None)
+    if not v:
+        sys.exit(f"no {PL} version {V} on app {APP}")
+    # Only an update has a What's New: Apple doesn't take one on the first version.
+    update = any(x["id"] != v["id"] and x["attributes"]["appStoreState"] in su.RELEASED for x in vs)
     problems = []
     if v["attributes"]["appStoreState"] not in su.EDITABLE:
         problems.append(f"state is {v['attributes']['appStoreState']}")
@@ -112,7 +117,7 @@ def check():
     if not b:
         problems.append("no build attached")
     for loc, l in su.version_locs(v["id"]).items():
-        if not l["attributes"].get("whatsNew"):
+        if update and not l["attributes"].get("whatsNew"):
             problems.append(f"{loc}: What's New is empty")
         for s in asc.get_all(f"/v1/appStoreVersionLocalizations/{l['id']}/appScreenshotSets"):
             for x in asc.get_all(f"/v1/appScreenshotSets/{s['id']}/appScreenshots"):

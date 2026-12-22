@@ -24,6 +24,8 @@ PLATFORMS = ("IOS", "MAC_OS", "TV_OS", "VISION_OS")
 # App Store states in which a version's metadata can still be edited.
 # (A version waiting for or in review is locked; remove it from review in App Store Connect first.)
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
+# States that mean a version has been on sale, now or in the past.
+RELEASED = {"READY_FOR_SALE", "REPLACED_WITH_NEW_VERSION", "REMOVED_FROM_SALE", "DEVELOPER_REMOVED_FROM_SALE"}
 OPEN_SUBMISSION = {"READY_FOR_REVIEW", "WAITING_FOR_REVIEW", "IN_REVIEW", "UNRESOLVED_ISSUES"}
 
 
