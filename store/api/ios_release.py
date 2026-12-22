@@ -13,7 +13,8 @@ Steps, in order:
            unless you pass --no-nonexempt-encryption (your answer, not a default).
   wait     poll until build N is VALID, then attach it (up to 40 min).
   check    pre-flight: build attached, every screenshot COMPLETE, What's New set
-           (not needed for an app's first version on a platform), no open review submission on any platform.
+           (not needed for an app's first version on a platform), no open review submission on this platform
+           (one on another platform is only noted).
   submit   check, then create a review submission, add the version, submit it.
 
 Never cancels or withdraws anything: if a submission is open, it stops.
@@ -124,7 +125,11 @@ def check():
                 st = x["attributes"]["assetDeliveryState"]["state"]
                 if st != "COMPLETE":
                     problems.append(f"{loc} {s['attributes']['screenshotDisplayType']}: a screenshot is {st}")
-    subs = su.open_submissions(APP)  # every platform: they share the app's name and subtitle
+    every = su.open_submissions(APP)
+    subs = [s for s in every if s["attributes"]["platform"] == PL]
+    others = [s for s in every if s["attributes"]["platform"] != PL]
+    if others:  # reviewed separately, but they share the app's name and subtitle
+        print(f"note: open on another platform: {[(s['attributes']['platform'], s['attributes']['state']) for s in others]}")
     if subs:
         problems.append(f"open review submission(s): {[(s['attributes']['platform'], s['attributes']['state']) for s in subs]}")
     print(f"{PL} {V} release={v['attributes']['releaseType']} build={b and b['attributes']['version']}")
