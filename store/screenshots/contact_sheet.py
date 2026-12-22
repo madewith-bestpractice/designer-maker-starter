@@ -10,9 +10,13 @@ wrong language, a debug banner, a clipped caption or a stale frame.
 Also importable: strip(files, out, thumb_w=300) is what caption_frames.py uses.
 """
 import argparse
+import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+try:
+    from PIL import Image, ImageDraw
+except ImportError:  # --help works without it; main() says how to get it
+    Image = None
 
 
 def strip(files, out, thumb_w=300, gap=16):
@@ -53,4 +57,6 @@ if __name__ == "__main__":
     p.add_argument("--cols", type=int, default=0)
     p.add_argument("--labels", action="store_true")
     a = p.parse_args()
+    if Image is None:
+        sys.exit("needs Pillow: see store/README.md, setup step 2")
     grid(a.files, a.out, a.height, a.cols, a.labels)

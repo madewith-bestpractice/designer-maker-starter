@@ -17,7 +17,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageStat
+try:
+    from PIL import Image, ImageChops, ImageStat
+except ImportError:  # --help works without it; main() says how to get it
+    Image = None
 
 SPEC = {"header": ((3840, 1646), (3840, 1646)), "search": ((1920, 1280), (3840, 2560))}
 
@@ -51,6 +54,8 @@ def main():
     ap.add_argument("video", type=Path)
     ap.add_argument("--sheet", type=Path, help="write 8 frames across the loop here")
     a = ap.parse_args()
+    if Image is None:
+        sys.exit("needs Pillow: see store/README.md, setup step 2")
 
     info = probe(a.video)
     v = next(s for s in info["streams"] if s["codec_type"] == "video")

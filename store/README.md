@@ -291,7 +291,7 @@ The version is waiting for review or in review. Only promotional text can change
 **"this is an example file"**
 You passed one of the example files, or your copy still has its `"_EXAMPLE"` line. Write your own text and delete that line.
 
-**`ModuleNotFoundError: No module named 'PIL'`**
+**"needs Pillow" or `No module named 'PIL'`**
 Run `source .venv/bin/activate` first (setup step 2).
 
 **Can a tool write my description or captions for me?**

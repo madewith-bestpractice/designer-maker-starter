@@ -20,7 +20,10 @@ import argparse
 import sys
 from pathlib import Path
 
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:  # --help works without it; the check below says how to get it
+    Image = None
 
 EXACT = {"ios-iphone-69": {(1320, 2868), (2868, 1320), (1290, 2796), (2796, 1290)},
          "ios-iphone-65": {(1242, 2688), (2688, 1242), (1284, 2778), (2778, 1284)},
@@ -34,6 +37,8 @@ p.add_argument("target", choices=sorted(set(EXACT) | {"play-phone", "play-tablet
 p.add_argument("folders", nargs="+", type=Path)
 p.add_argument("--max", type=int, default=10)
 a = p.parse_args()
+if Image is None:
+    sys.exit("needs Pillow: see store/README.md, setup step 2")
 bad = 0
 for folder in a.folders:
     files = [folder] if folder.is_file() else sorted([*folder.glob("*.png"), *folder.glob("*.jpg"), *folder.glob("*.jpeg")])

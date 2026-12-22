@@ -57,7 +57,10 @@ import re
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+try:
+    from PIL import Image, ImageDraw, ImageFont
+except ImportError:  # --help works without it; main() says how to get it
+    Image = None
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from contact_sheet import strip  # noqa: E402
@@ -290,6 +293,8 @@ def main():
     p.add_argument("--sets", help="comma-separated set names (default: all)")
     p.add_argument("--pick", nargs="*", default=[], help="lang:NN frames to redraw; others are kept")
     a = p.parse_args()
+    if Image is None:
+        sys.exit("needs Pillow: see store/README.md, setup step 2")
 
     spec = json.load(open(a.spec, encoding="utf-8"))
     probs = check_spec(spec, a.spec.parent)
