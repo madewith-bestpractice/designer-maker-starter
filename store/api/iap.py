@@ -458,7 +458,7 @@ def main():
         s.add_argument("--send", action="store_true", help="write to App Store Connect")
         s.add_argument("--submit-anyway", action="store_true",
                        help="submit IAPs even while the app has a version submission open")
-        su.add_play_write_flags(s)
+        su.add_play_write_flags(s, not_sent=False)  # these writes aren't edits; they apply at once
         s.set_defaults(fn=fn)
     c = sub.add_parser("create", help="create an App Store IAP")
     c.add_argument("app")

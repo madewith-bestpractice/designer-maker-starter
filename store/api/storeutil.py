@@ -172,13 +172,16 @@ def play_release_name(aab, name=None):
     return name or f"{code} ({version_name})", code
 
 
-def add_play_write_flags(parser):
+def add_play_write_flags(parser, not_sent=True):
+    """not_sent=False leaves out --not-sent-for-review, for writes that aren't part of an edit."""
     parser.add_argument("--commit", action="store_true",
                         help="actually commit the edit (default: dry run, the edit is discarded)")
     parser.add_argument("--nothing-in-review", action="store_true",
                         help="you opened Play Console > Publishing overview and Submission activity "
-                             "for this app just now and nothing is In review. Required with --commit, "
-                             "unless --not-sent-for-review.")
+                             "for this app just now and nothing is In review. Required with --commit"
+                             + (", unless --not-sent-for-review." if not_sent else "."))
+    if not not_sent:
+        return
     parser.add_argument("--not-sent-for-review", action="store_true",
                         help="with --commit: save the changes to Play Console without sending them for "
                              "review (changesNotSentForReview=true, no validate). They wait in Publishing "
