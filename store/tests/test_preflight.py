@@ -67,5 +67,15 @@ class Play(unittest.TestCase):
         self.assertIn("81 characters, limit 80", joined(errs))
 
 
+class Prices(unittest.TestCase):
+    def test_versions_and_measurements_are_not_prices(self):
+        for text in ("Version 2.15", "Works on Android 12.10", "v1.99", "Update 1.4.99", "3.50 km", "24.00 hours"):
+            self.assertIsNone(pf.PRICE.search(text), text)
+
+    def test_prices_are_caught(self):
+        for text in ("$5", "\u20ac 3", "4.99", "4,95.", "only 4.99!", "2.15 USD", "3,50 \u20ac", "5 dollars", "20% off"):
+            self.assertIsNotNone(pf.PRICE.search(text), text)
+
+
 if __name__ == "__main__":
     unittest.main()

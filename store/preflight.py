@@ -38,7 +38,9 @@ PLAY_LIMITS = {"title": 30, "shortDescription": 80, "fullDescription": 4000, "vi
 URL_FIELDS = {"supportUrl", "marketingUrl", "privacyPolicyUrl"}
 # Fields where stores reject prices, rankings and superlatives.
 SHORT_FIELDS = {"name", "subtitle", "keywords", "title", "shortDescription"}
-PRICE = re.compile(r"[$€£¥]\s?\d|\d+[.,]\d\d\s?(usd|eur|gbp)?\b|\b\d+% off\b", re.I)
+# A price has a currency, or is a bare 4.99 / 4,95. Other decimals are left alone: "version 2.15".
+PRICE = re.compile(r"[$€£¥]\s?\d|\b\d+([.,]\d+)?\s?([$€£¥]|(usd|eur|gbp|dollars?|euros?|pounds?)\b)"
+                   r"|(?<![\w.,])\d+[.,]9[59](?![\w]|[.,]\d)|\b\d+% off\b", re.I)
 RANKING = re.compile(r"#\s?1\b|\bnumber one\b|\bbest\b|\btop[- ]?(rated|\d+)\b|\b(no\.|nr\.)\s?1\b", re.I)
 FREE = re.compile(r"\b(free|gratis|gratuit[oa]?)\b", re.I)
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
