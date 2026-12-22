@@ -124,7 +124,7 @@ def check():
                 st = x["attributes"]["assetDeliveryState"]["state"]
                 if st != "COMPLETE":
                     problems.append(f"{loc} {s['attributes']['screenshotDisplayType']}: a screenshot is {st}")
-    subs = su.open_submissions(APP, PL)
+    subs = su.open_submissions(APP)  # every platform: they share the app's name and subtitle
     if subs:
         problems.append(f"open review submission(s): {[(s['attributes']['platform'], s['attributes']['state']) for s in subs]}")
     print(f"{PL} {V} release={v['attributes']['releaseType']} build={b and b['attributes']['version']}")

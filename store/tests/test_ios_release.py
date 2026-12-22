@@ -71,6 +71,17 @@ class Check(unittest.TestCase):
         _, code, writes = self.run_step("submit", "Fixes.", ("READY_FOR_SALE",))
         self.assertEqual((code, len(writes)), (0, 3))
 
+    def test_open_submission_on_any_platform_stops_it(self):
+        for platform in ("IOS", "MAC_OS"):
+            out, code, writes = self.run_step("submit", "Fixes.", ("READY_FOR_SALE",),
+                                              [(platform, "WAITING_FOR_REVIEW")])
+            self.assertIn(platform, out)
+            self.assertEqual((code, writes), ("not submitting", []))
+
+    def test_finished_submission_is_ignored(self):
+        _, code, _ = self.run_step("check", "Fixes.", ("READY_FOR_SALE",), [("MAC_OS", "COMPLETE")])
+        self.assertEqual(code, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
